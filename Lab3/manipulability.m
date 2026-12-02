@@ -1,13 +1,30 @@
 function mu = manipulability(J, measure)
-    s = svd(J);
-    switch measure
-        case 'sigmamin'
-            mu = min(s);
-        case 'detjac'
-            mu = abs(det(J));
-        case 'invcond'
+
+switch lower(measure)
+
+    case 'sigmamin'
+
+        s = svd(J);
+        mu = min(s);
+
+    case 'detjac'
+
+        mu = abs(det(J));
+
+    case 'invcond'
+
+        s = svd(J);
+
+        if max(s) == 0
+            mu = 0;
+        else
             mu = min(s)/max(s);
-        otherwise
-            error('Invalid manipulability measure.');
-    end
+        end
+
+    otherwise
+
+        error('Invalid manipulability measure.');
+
+end
+
 end

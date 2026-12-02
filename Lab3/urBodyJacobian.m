@@ -33,30 +33,41 @@ function J = urBodyJacobian(q, type)
 
     for i = 1:6
         v = -cross(w(:,i), r(:,i));
-        xi = [v; w(:,i)];
+        xi = [w(:,i); v];
         Js(:,i) = Adjoint(g)*xi;
-        xi_hat = [skew(w(:,i)), v; 0 0 0 0];
+        xi_hat = [skew(w(:,i)), v;
+                  0 0 0 0];
         g = g*expm(xi_hat*q(i));
+
     end
 
-    % Body Jacobian
+    %Forward kinematics
     gst = urFwdKin(q, type);
+
+    %spatial Jacobian to body Jacobian
     J = Adjoint(FINV(gst))*Js;
 
 end
 
+
+%Adjoint
 function A = Adjoint(g)
+
     R = g(1:3,1:3);
+
     p = g(1:3,4);
 
-    A = [R, skew(p)*R;
-         zeros(3), R];
+    A = [R,           zeros(3);
+         skew(p)*R,   R];
+
 end
 
+
+%Skew-symmetric matrix
 function S = skew(w)
 
-    S = [0     -w(3)  w(2);
-         w(3)   0    -w(1);
-        -w(2)   w(1)  0];
+    S = [0      -w(3)   w(2);
+         w(3)    0     -w(1);
+        -w(2)    w(1)   0];
 
 end
