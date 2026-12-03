@@ -2,6 +2,7 @@ clear;
 clc;
 close all;
 
+addpath('~/rdkdc_ws/src/rdkdc/ur5e_interface')
 type = 'ur5e';
 ur = ur5_interface();
 pause(2);
@@ -13,6 +14,7 @@ q3 = [0.5; -1.0; 0.8; -1.2; 0.7; 0.4];
 %FK
 disp('Part A: Forward kinematics');
 fwdKinToolFrame = tf_frame('base_link', 'fwdKinToolFrame', eye(4));
+pause(2);
 poses = [q1, q2];
 for i = 1:size(poses,2)
     q = poses(:,i);
