@@ -11,7 +11,7 @@ q1 = [0; -1.57; 0; -1.57; 0; 0];
 q2 = [0.3; -1.2; 0.6; -1.0; 0.5; 0.2];
 q3 = [0.5; -1.0; 0.8; -1.2; 0.7; 0.4];
 
-%FK
+%% FK
 disp('Part A: Forward kinematics');
 fwdKinToolFrame = tf_frame('base_link', 'fwdKinToolFrame', eye(4));
 pause(2);
@@ -82,10 +82,14 @@ g = {[0 -1 0 0; 1 0 0 0; 0 0 1 0; 0 0 0 1], ...
      [0 -1 0 0.3; 1 0 0 -0.2; 0 0 1 0.5; 0 0 0 1]};
 for i = 1:numel(g)
     xi = getXi(g{i});
+    disp("xi: ");
+    disp(xi);
     w = xi(1:3);
     v = xi(4:6);
     W = [0 -w(3) w(2); w(3) 0 -w(1); -w(2) w(1) 0];
     xi_hat = [W v; 0 0 0 0];
+    disp("xi_hat: ");
+    disp(xi_hat);
     fprintf('Reconstruction error: %.12e\n', norm(expm(xi_hat)-g{i},'fro'));
 end
 
