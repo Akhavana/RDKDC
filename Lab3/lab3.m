@@ -15,7 +15,7 @@ q3 = [0.5; -1.0; 0.8; -1.2; 0.7; 0.4];
 disp('Part A: Forward kinematics');
 fwdKinToolFrame = tf_frame('base_link', 'fwdKinToolFrame', eye(4));
 pause(2);
-poses = [q1, q2];
+poses = [q1, q2,q3];
 for i = 1:size(poses,2)
     q = poses(:,i);
     gst = urFwdKin(q, type);
