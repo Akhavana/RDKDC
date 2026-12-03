@@ -65,13 +65,16 @@ for i = 1:length(theta3)
     end
 end
 for j = 1:3
-    figure;
+    figure(j);
     plot(theta3,mu(j,:),'LineWidth',2);
-    xline(0,'--r');
+    xline(0,'--r',LineWidth=2);
     grid on;
-    xlabel('\theta_3 (rad)');
-    ylabel(labels{j});
+    xlabel('\theta_3 (rad)','FontSize',18);
+    ylabel(labels{j},'FontSize',18);
 end
+exportgraphics(figure(1),'manip1.png','Resolution',300);
+exportgraphics(figure(2),'manip2.png','Resolution',300);
+exportgraphics(figure(3),'manip3.png','Resolution',300);
 
 %% Unnormalized twist
 disp('Part D: getXi');
