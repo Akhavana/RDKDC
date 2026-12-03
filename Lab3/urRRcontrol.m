@@ -1,8 +1,8 @@
 function finalerr = urRRcontrol(gdesired, K, ur, type)
 
     Tstep = 0.5;
-    position_tol = 0.005;       % 0.5 cm
-    rotation_tol = deg2rad(2);  % 2 degrees
+    position_tol = 0.0001;       % 0.1 cm
+    rotation_tol = deg2rad(2);  % 1 degrees
     singularity_tol = 0.01;
     max_iterations = 100;
     max_joint_step = 0.1;
@@ -67,7 +67,6 @@ function finalerr = urRRcontrol(gdesired, K, ur, type)
                 finalerr);
             fprintf('Final rotation error: %.6f deg\n', ...
                 rad2deg(rotation_error));
-
             return;
 
         end
