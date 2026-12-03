@@ -32,7 +32,7 @@ for i = 1:size(poses,2)
     input('Press Enter after checking the frames in RVIZ: ', 's');
 end
 
-%Body Jacobian
+%% Body Jacobian
 disp('Part B: Body Jacobian');
 q = q2;
 J = urBodyJacobian(q, type);
@@ -50,7 +50,7 @@ end
 disp(J);
 fprintf('Jacobian error: %.12e\n', norm(Japprox-J));
 
-%Manipulability
+%% Manipulability
 disp('Part C: Manipulability');
 theta3 = linspace(-pi/4,pi/4,201);
 measures = {'sigmamin','detjac','invcond'};
@@ -73,7 +73,7 @@ for j = 1:3
     ylabel(labels{j});
 end
 
-%Unnormalized twist
+%% Unnormalized twist
 disp('Part D: getXi');
 g = {[0 -1 0 0; 1 0 0 0; 0 0 1 0; 0 0 0 1], ...
      [0 -1 0 0.3; 1 0 0 -0.2; 0 0 1 0.5; 0 0 0 1]};
@@ -86,7 +86,7 @@ for i = 1:numel(g)
     fprintf('Reconstruction error: %.12e\n', norm(expm(xi_hat)-g{i},'fro'));
 end
 
-%Resolved-rate control
+%% Resolved-rate control
 disp('Part E.1: Successful convergence');
 ur.move_joints(q2,10);
 pause(11);
@@ -96,7 +96,7 @@ finalerr = urRRcontrol(gdesired,K,ur,type);
 fprintf('Final positional error: %.8f cm\n',finalerr);
 input('Press Enter after checking the final pose in RVIZ: ','s');
 
-%Singularity
+%% Singularity
 disp('Part E.2: Singularity abort');
 q = q2;
 q(3) = 0.001;
