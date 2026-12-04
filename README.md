@@ -1,2 +1,2 @@
-# RDKDC
-Lab3 and Final project
+# UR5 motion test
+
